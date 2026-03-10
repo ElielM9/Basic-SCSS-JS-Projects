@@ -1,0 +1,30 @@
+@use "config/variables" as var;
+@use "config/mixins" as mix;
+
+.shops {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &__title {
+    color: var.$secondary-color;
+    margin: 2rem;
+
+    &--span {
+      font-weight: 400;
+    }
+  }
+
+  &__grid {
+    @include mix.grid(2, 2rem);
+  }
+
+  &__link {
+    transition: transform 0.2s ease-in-out;
+    @include mix.hover {
+      &:hover {
+        transform: scale(1.2);
+      }
+    }
+  }
+}
